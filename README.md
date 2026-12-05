@@ -51,29 +51,38 @@ happens to planetary systems, including ours, after their star dies.
 5. **Sensitivity:** an injection-recovery test with exact uniform-disk transit models, injected into the raw light
    curves of real stars before cleaning and run through the full search.
 
-## Status (28 November 2026)
+## Status (survey completed 30 November 2026; last vetting 5 December 2026)
 
 | | |
 |---|---|
-| White dwarfs processed by the survey (of 3,339 with G < 17) | 3,029 |
-| searched, no signal above threshold | 2,701 |
-| periodic signals from known objects (catalogued variables and binaries, and WD 1856+534 b itself) | 45 |
-| periodic signals rejected as false positives | 113 |
+| White dwarfs in the search sample (G < 17) | 3,339 |
+| searched (had a TESS light curve) | 3,140 |
+| searched, no signal above threshold | 2,971 |
+| periodic signals from known objects (catalogued variables and binaries, and WD 1856+534 b itself) | 51 |
+| periodic signals rejected as false positives | 118 |
 | periodic signals still to vet | 0 |
-| no usable TESS data / no TIC match / processing error | 166 / 3 / 1 |
-| transiting planets or debris found | **0 so far** |
+| no usable TESS data / no TIC match | 196 / 3 |
+| transiting planets or debris found | **0** |
 
-Of the stars with a light curve, 2,544 were searched at 20-s cadence. The last two signals (28 November) were noise
-amplified by the TESS crowding correction in apertures where the white dwarf gives 0.3-4 % of the light.
+The last five signals (29 November) were re-vetted by hand on 5 December: two are background-subtraction artefacts
+and three come from neighbouring variable stars (a W UMa binary 25″ away, an eclipsing binary 14″ away and a
+δ Scuti-like pulsator 17″ away); records in [notes/vetting](notes/vetting/).
+
+**Gaia DR4 first look (5 December 2026).** 16,670 of the 16,676 white dwarfs have a DR4 counterpart. None is among
+the DR4 planetary-transit or compact-companion candidates; 14 are among ESA's DR4 exoplanet candidates (ESA's
+candidates, not ours, none vetted). Recomputed with each white dwarf's own mass, the dark-companion masses are
+2–42 Jupiter masses, mostly brown-dwarf range ([report](reports/2026-12-08-dr4-crossmatch.md),
+[table](data/dr4_wd_exoplanet_candidates.csv)).
 
 **Infrared-excess candidates, confusion checks (28 November 2026).** None of our four unpublished WISE-excess
 candidates can be called a confirmed excess: one is most likely a background galaxy, one is weakened by its proper
 motion, one has a galaxy 2.6″ away inside the WISE beam, and one passes every check but only because the
 proper-motion test has no power for it ([note](notes/irx-confusion-checks-2026-11-28.md)).
 
-**Injection-recovery (final, 20 November 2026).** 304 injected bodies on 16 stars (G = 13.6–16.7), periods
-0.2–10 d; 57.2 % recovered, none flagged at a wrong period, every non-grazing body of ≥ 1 Earth radius found
-([report](reports/2026-11-20-injection-recovery.md), [research-note draft](papers/2026-injection-recovery/)):
+**Injection-recovery (20 November 2026; applied to the completed search 5 December 2026).** 304 injected bodies on
+16 stars (G = 13.6–16.7), periods 0.2–10 d; 57.2 % recovered, none flagged at a wrong period, every non-grazing body
+of ≥ 1 Earth radius found ([report](reports/2026-11-20-injection-recovery.md),
+[research-note draft](papers/2026-injection-recovery/)):
 
 | Injected radius (Earth radii) | Injections | Recovered |
 |---|---|---|
@@ -84,10 +93,12 @@ proper-motion test has no power for it ([note](notes/irx-confusion-checks-2026-1
 
 | Gaia G | ≈ 13.5 | ≈ 14.5 | ≈ 15.5 | ≈ 16.5 |
 |---|---|---|---|---|
-| Radius recovered 50 % of the time (P = 1 d) | 0.26 | 0.41 | 0.67 | 1.08 Earth radii |
+| Radius recovered 50 % of the time (P = 1 d, 3 sectors) | 0.28 | 0.45 | 0.72 | 1.17 Earth radii |
 
-Across the 1,489 white dwarfs searched by 20 November, an Earth-sized transiting body (0.2–10 d) would have been
-found with ≥ 50 % probability around 82 % of them, a Moon-sized one around 4.5 %.
+Across the 3,140 white dwarfs of the completed search, an Earth-sized transiting body (0.2–10 d) would have been
+found with ≥ 50 % probability around 46 % of them, a Moon-sized one around 2 %. (The 20 November figure, 82 %, was for
+the 1,489 brighter stars searched by then.) With nothing found, Earth-sized bodies at 0.2–10 d occur around fewer
+than 21 % of white dwarfs (95 % confidence).
 
 ## Reports
 
@@ -107,6 +118,7 @@ found with ≥ 50 % probability around 82 % of them, a Moon-sized one around 4.5
 | 2026-11-20 | [Injection-recovery: how small a body can we find?](reports/2026-11-20-injection-recovery.md) | 304 injected bodies: 50 % recovery at 0.26–1.08 Earth radii from G 13.5 to 16.5; an Earth would be found around 82 % of the searched stars, a Moon around 4.5 % ([note draft](papers/2026-injection-recovery/)) |
 | 2026-11-24 | [Have we found anything new?](reports/2026-11-24-what-is-new.md) | all 132 threshold crossings so far explained (91 false positives, 41 known); hour-long eclipses of neighbours slip past a 30-min box cap; a 10.96-d "period" in 18 stars is a Sector 72 systematic |
 | 2026-11-24 | [Vetting fixes](reports/2026-11-24-pipeline-fixes.md) | per-star physical duration limit with a 4-min to 4-h box scan, a shared-period veto, verdicts written back automatically; 14 offline tests |
+| 2026-12-08 | [Gaia DR4 x the 100 pc white dwarfs](reports/2026-12-08-dr4-crossmatch.md) | 16,670 matched; 0 in DR4 transit and compact-companion tables; 14 in ESA's exoplanet-candidate table, 2–42 M_J with WD masses |
 
 **Corrections and negative results are part of the record.** Two examples: our best infrared-excess candidate turned
 out to be published (2011, 2020, 2026) and the report says so; a ratio we first attributed to Xu et al. (2026) was our
